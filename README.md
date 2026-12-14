@@ -126,7 +126,7 @@ Details are under [Runtime Reliability & Risk Controls](#runtime-reliability--ri
 
 ## V8D Deployment and Enterprise Integration
 
-V8D completes the planned portfolio scope without adding another AI execution mode. The backend (FastAPI) deploys as a Vercel service at `/backend/*`. The product interface is a separate Lovable application at `https://enterpriseai.sellinaxie.dev`; the Next.js frontend that originally shipped alongside it was archived on 2026-12-14 (git tag `nextjs-frontend-final`).
+V8D completes the planned portfolio scope without adding another AI execution mode. The backend (FastAPI) deploys as a Vercel service at `/backend/*`. The product interface is a separate Lovable application at `https://enterpriseai.sellinaxie.dev`; the Next.js frontend that originally shipped alongside it was archived on 2026-12-14 (branch `archive/nextjs-frontend`).
 
 Verify before trusting a deployment:
 
@@ -170,7 +170,7 @@ auto-completes. These paths demonstrate policy behavior, not production assuranc
 ## V8C Enterprise Product Interface
 
 > Archived on 2026-12-14: the Next.js `frontend/` workspace described in this section was removed
-> from `main` and is preserved at the git tag `nextjs-frontend-final`. The live interface is the
+> from `main` and is preserved at the branch `archive/nextjs-frontend`. The live interface is the
 > Lovable application at `https://enterpriseai.sellinaxie.dev`.
 
 The `frontend/` workspace is a Next.js, React, and TypeScript application over the existing FastAPI

@@ -6,8 +6,8 @@ deployment remains an alternative.
 The product interface is a separate Lovable application (production URL
 `https://enterpriseai.sellinaxie.dev`) that calls this backend at
 `https://enterprise-agentic-ai-platform-eight.vercel.app/backend/api/v1/*`. The earlier
-Next.js frontend in `frontend/` was archived on 2026-12-14; its last version is the git tag
-`nextjs-frontend-final`.
+Next.js frontend in `frontend/` was archived on 2026-12-14; its last version is on the branch
+`archive/nextjs-frontend`.
 
 ## Project settings
 

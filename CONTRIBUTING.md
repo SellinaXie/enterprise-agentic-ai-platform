@@ -15,7 +15,7 @@ python -m compileall app tests scripts
 ```
 
 The product interface is maintained in Lovable, outside this repository. The earlier Next.js
-frontend is archived at the git tag `nextjs-frontend-final`.
+frontend is archived at the branch `archive/nextjs-frontend`.
 
 Use `TEST_DATABASE_URL` only for the guarded dedicated PostgreSQL suite. Do not point tests at a
 production database. Never commit secrets, generated builds, local databases, dumps, coverage, or
