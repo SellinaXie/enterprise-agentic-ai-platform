@@ -1,7 +1,8 @@
 > **Archived (2026-12-14).** This document describes the V8C Next.js interface that lived in
 > `frontend/`. That code was removed from `main` and is preserved on the branch
 > `archive/nextjs-frontend`. The live product interface is the Lovable application at
-> `https://enterpriseai.sellinaxie.dev`, which calls the same `/backend/api/v1/*` contracts.
+> `https://enterpriseai.sellinaxie.dev` (source: [SellinaXie/enterprise-ai-risk](https://github.com/SellinaXie/enterprise-ai-risk)), which calls the same
+> `/backend/api/v1/*` contracts.
 > The trust boundaries below still hold: the browser never decides authorization, risk policy
 > or review transitions.
 
