@@ -1,12 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "frontend": {
-      "root": "frontend",
-      "framework": "nextjs",
-      "installCommand": "npm ci",
-      "buildCommand": "npm run build"
-    },
     "backend": {
       "root": ".",
       "framework": "fastapi",
@@ -30,19 +24,6 @@
       "source": "/backend/:path*",
       "destination": {
         "service": "backend"
-      }
-    },
-    {
-      "source": "/",
-      "destination": {
-        "service": "frontend",
-        "path": "/"
-      }
-    },
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "frontend"
       }
     }
   ]

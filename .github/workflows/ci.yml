@@ -13,34 +13,10 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.12"
-  NODE_VERSION: "24.21.0"
   APP_ENV: test
   EVALUATION_LLM_JUDGE_ENABLED: "false"
 
 jobs:
-  frontend-quality:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Install locked frontend dependencies
-        run: npm ci
-      - name: Lint frontend
-        run: npm run lint
-      - name: Type-check frontend
-        run: npm run typecheck
-      - name: Test frontend
-        run: npm test
-      - name: Build production frontend
-        run: npm run build
-
   quality-and-regression:
     runs-on: ubuntu-latest
     steps:
@@ -117,12 +93,11 @@ jobs:
       - name: Build production image
         run: docker build --target runtime --tag enterprise-ai-api:ci .
       - name: Start production-like stack
-        run: docker compose up --build --detach postgres migrate api frontend
-      - name: API and frontend smoke
+        run: docker compose up --build --detach postgres migrate api
+      - name: API smoke
         run: |
           for attempt in $(seq 1 60); do
-            if curl --fail --silent http://127.0.0.1:8000/readiness >/tmp/readiness.json && \
-               curl --fail --silent http://127.0.0.1:3000 >/tmp/frontend.html; then
+            if curl --fail --silent http://127.0.0.1:8000/readiness >/tmp/readiness.json; then
               break
             fi
             if [ "$attempt" -eq 60 ]; then
@@ -132,10 +107,7 @@ jobs:
             sleep 2
           done
           curl --fail --silent http://127.0.0.1:8000/health
-          curl --fail --silent http://127.0.0.1:3000/health >/tmp/frontend-health.json
           python -c "import json; payload=json.load(open('/tmp/readiness.json')); assert payload['status'] == 'ready'"
-          python -c "import json; payload=json.load(open('/tmp/frontend-health.json')); assert payload['status'] == 'ok'"
-          grep --quiet "Enterprise AI" /tmp/frontend.html
       - name: Readiness fails safely without its database
         run: |
           docker compose stop postgres

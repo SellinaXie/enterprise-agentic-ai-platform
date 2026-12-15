@@ -1,22 +1,23 @@
-# Full-stack Vercel deployment
+# Vercel backend deployment
 
-This option deploys Next.js and FastAPI together using Vercel Services (Beta).
-The existing Render deployment remains an alternative.
+This project deploys the FastAPI backend on Vercel Services (Beta). The existing Render
+deployment remains an alternative.
+
+The product interface is a separate Lovable application (production URL
+`https://enterpriseai.sellinaxie.dev`) that calls this backend at
+`https://enterprise-agentic-ai-platform-eight.vercel.app/backend/api/v1/*`. The earlier
+Next.js frontend in `frontend/` was archived on 2026-12-14; its last version is on the branch
+`archive/nextjs-frontend`.
 
 ## Project settings
 
-- Use the repository root as the Vercel Root Directory (clear `frontend`).
-- Select the Services framework. Build/install commands belong to each service in root `vercel.json`.
-- Frontend: `frontend`, Next.js, `npm ci`, `npm run build`.
+- Use the repository root as the Vercel Root Directory.
+- Select the Services framework. Build/install commands belong to the service in root `vercel.json`.
 - Backend: repository root, FastAPI, ASGI entrypoint `app.main:app`.
 
-The platform routes `/backend/*` to FastAPI and removes the `/backend` prefix.
-Other requests go to Next.js. Browser calls continue to use `/backend/api/v1/*`.
-The public showcase and `/demo` remain independent of the backend.
-
-Do not set `API_INTERNAL_URL` for the Services configuration. It is only needed
-for the separate Vercel frontend + Render backend option. Keep
-`NEXT_PUBLIC_API_BASE_URL=/backend` if configuring the public API path explicitly.
+The platform routes `/backend/*` to FastAPI and removes the `/backend` prefix. No other
+paths are served. Browser origins that may call the API are listed in
+`CORS_ALLOWED_ORIGINS`.
 
 ## Required private configuration
 
@@ -40,26 +41,19 @@ readiness. Never run migrations against an unverified production database.
 
 ## Verification before production promotion
 
-1. `/` and `/demo` render; guided demo links resolve to `/demo`.
-2. `/health` reports frontend liveness.
-3. `/backend/health` returns backend JSON with `status: ok`.
-4. `/backend/readiness` returns `status: ready`, including database and schema readiness.
-5. `/backend/api/v1/session` without a token returns 401, rather than 404.
-6. With an existing analyst identity, create and retrieve a synthetic assessment.
-7. Verify reviewer access is still role restricted before promoting a tested production build.
+1. `/backend/health` returns backend JSON with `status: ok`.
+2. `/backend/readiness` returns `status: ready`, including database and schema readiness.
+3. `/backend/api/v1/session` without a token returns 401, rather than 404.
+4. With an existing analyst identity, create and retrieve a synthetic assessment.
+5. Verify reviewer access is still role restricted before promoting a tested production build.
 
 ## Managed sign-in
 
-Set `NEXT_PUBLIC_AUTH_MODE=neon`, `NEON_AUTH_BASE_URL` and a private, randomly
-generated `NEON_AUTH_COOKIE_SECRET` to use invited-email verification codes.
-Production and Preview use separate Neon branches, URLs, cookies and database
-credentials. Registration is closed; create invited identities in Neon first.
-No visitor receives a workspace role automatically.
-
-The browser uses the same-origin `/api/auth/*` SDK proxy and HTTP-only session
-cookies. A fresh short-lived JWT is requested for backend calls. Application page
-layouts check the server session; FastAPI independently validates the signature,
-issuer, audience, expiry and assigned workspace role.
+The Lovable frontend signs users in with Neon Auth email verification codes and sends a
+short-lived JWT to the backend. Production and Preview use separate Neon branches.
+Neon Auth currently allows anyone to sign up, so the backend never trusts sign-up alone:
+an identity has no workspace role unless its ID is listed in `AUTH_SUBJECT_ROLES`.
+FastAPI validates the signature, issuer, audience, expiry and assigned workspace role.
 
 Neon uses EdDSA. Set `AUTH_JWT_ALGORITHM=EdDSA`, `AUTH_JWKS_URL` to the branch's
 JWKS endpoint, and both `AUTH_JWT_ISSUER` and `AUTH_JWT_AUDIENCE` to the **origin**

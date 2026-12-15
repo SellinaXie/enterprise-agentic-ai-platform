@@ -126,7 +126,7 @@ Details are under [Runtime Reliability & Risk Controls](#runtime-reliability--ri
 
 ## V8D Deployment and Enterprise Integration
 
-V8D completes the planned portfolio scope without adding another AI execution mode. The frontend (Next.js) and the backend (FastAPI) deploy together as two services in one Vercel project: the frontend serves `/` and the backend serves `/backend/*`.
+V8D completes the planned portfolio scope without adding another AI execution mode. The backend (FastAPI) deploys as a Vercel service at `/backend/*`. The product interface is a separate Lovable application at `https://enterpriseai.sellinaxie.dev`; the Next.js frontend that originally shipped alongside it was archived on 2026-12-14 (branch `archive/nextjs-frontend`).
 
 Verify before trusting a deployment:
 
@@ -169,6 +169,10 @@ auto-completes. These paths demonstrate policy behavior, not production assuranc
 
 ## V8C Enterprise Product Interface
 
+> Archived on 2026-12-14: the Next.js `frontend/` workspace described in this section was removed
+> from `main` and is preserved at the branch `archive/nextjs-frontend`. The live interface is the
+> Lovable application at `https://enterpriseai.sellinaxie.dev`.
+
 The `frontend/` workspace is a Next.js, React, and TypeScript application over the existing FastAPI
 contracts. It does not duplicate scoring, orchestration, risk-gate, or authorization rules in the
 browser. Compact product read endpoints expose the authenticated principal, paginated assessment
@@ -207,10 +211,8 @@ npm test
 npm run build
 ```
 
-`docker compose up --build --detach` now starts PostgreSQL, migrations, the API, and the frontend on
-ports 5432, 8000, and 3000 by default. `FRONTEND_PORT` changes the host frontend port. The Next.js
-server proxies `/backend/*` to the internal API, so the browser never needs a container-only API
-hostname. See [the frontend architecture](docs/architecture/frontend.md) for trust boundaries and
+`docker compose up --build --detach` starts PostgreSQL, migrations, and the API on ports 5432 and
+8000 by default (the Compose frontend service was removed with the Next.js archive). See [the frontend architecture](docs/architecture/frontend.md) for trust boundaries and
 extension guidance.
 
 ## V8B Platform Portability and Identity

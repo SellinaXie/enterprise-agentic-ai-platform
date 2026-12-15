@@ -1,5 +1,6 @@
 """Static V8A infrastructure-contract tests that do not require a Docker daemon."""
 
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,29 +56,18 @@ def test_ci_requires_real_postgres_regressions_and_container_smoke() -> None:
     assert "python -m app.evaluation.runner --all" in workflow
     assert "python -m app.evaluation.assessment.runner --all" in workflow
     assert "docker build --target runtime" in workflow
-    assert "docker compose up --build --detach postgres migrate api frontend" in workflow
-    assert "npm run typecheck" in workflow
-    assert "npm test" in workflow
-    assert "npm run build" in workflow
+    assert "docker compose up --build --detach postgres migrate api" in workflow
+    assert "frontend" not in workflow
     assert 'PROVIDER_REQUIRED: "false"' not in workflow.split("jobs:", maxsplit=1)[0]
     assert "continue-on-error" not in workflow
 
 
-def test_frontend_container_is_non_root_and_compose_connected() -> None:
-    dockerfile = (ROOT / "frontend/Dockerfile").read_text()
+def test_compose_runs_backend_only_after_nextjs_archive() -> None:
     compose = (ROOT / "compose.yaml").read_text()
 
-    assert "FROM node:24.21.0-bookworm-slim" in dockerfile
-    assert "USER app" in dockerfile
-    assert "HEALTHCHECK" in dockerfile
-    assert "process.env.PORT || '3000'" in dockerfile
-    assert 'CMD ["node", "server.js"]' in dockerfile
-    assert "ARG API_INTERNAL_URL" in dockerfile
-    assert "API_INTERNAL_URL: http://api:8000" in compose
-    assert "frontend:" in compose
-    assert "context: ./frontend" in compose
-    assert "FRONTEND_PORT" in compose
-    assert "condition: service_healthy" in compose
+    assert "  api:" in compose
+    assert "frontend:" not in compose
+    assert not (ROOT / "frontend").exists()
 
 
 def test_render_blueprint_connects_api_and_managed_postgres() -> None:
@@ -97,18 +87,16 @@ def test_render_blueprint_connects_api_and_managed_postgres() -> None:
     assert "*" not in blueprint
 
 
-def test_vercel_contract_uses_frontend_workspace_and_server_side_api_proxy() -> None:
-    vercel = (ROOT / "frontend/vercel.json").read_text()
-    next_config = (ROOT / "frontend/next.config.ts").read_text()
-    production_example = (ROOT / "frontend/production.env.example").read_text()
+def test_vercel_contract_deploys_only_the_backend_service() -> None:
+    vercel = json.loads((ROOT / "vercel.json").read_text())
 
-    assert '"framework": "nextjs"' in vercel
-    assert '"installCommand": "npm ci"' in vercel
-    assert '"buildCommand": "npm run build"' in vercel
-    assert 'source: "/backend/:path*"' in next_config
-    assert "API_INTERNAL_URL" in next_config
-    assert "NEXT_PUBLIC_API_BASE_URL=/backend" in production_example
-    assert "NEXT_PUBLIC_APP_URL=https://app.sellinaxie.com" in production_example
+    assert set(vercel["services"]) == {"backend"}
+    backend = vercel["services"]["backend"]
+    assert backend["framework"] == "fastapi"
+    assert backend["entrypoint"] == "app.main:app"
+    assert vercel["rewrites"] == [
+        {"source": "/backend/:path*", "destination": {"service": "backend"}}
+    ]
 
 
 def test_production_deploy_is_manual_protected_and_secret_backed() -> None:
