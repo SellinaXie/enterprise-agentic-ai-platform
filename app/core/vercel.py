@@ -8,7 +8,8 @@ from app.core.config import Settings
 def vercel_settings() -> Settings:
     """Keep the production identity boundary and allow this deployment's exact host."""
     hosts = os.environ.get("TRUSTED_HOSTS", "localhost,127.0.0.1").split(",")
-    for key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    # VERCEL_BRANCH_URL is the stable per-branch alias that a staging frontend calls.
+    for key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
         host = os.environ.get(key, "").strip()
         if host and "/" not in host and ":" not in host:
             hosts.append(host)

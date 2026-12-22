@@ -3,8 +3,8 @@
 This project deploys the FastAPI backend on Vercel Services (Beta). The existing Render
 deployment remains an alternative.
 
-The product interface is a separate Lovable application (production URL
-`https://enterpriseai.sellinaxie.dev`, source synced to [SellinaXie/enterprise-ai-risk](https://github.com/SellinaXie/enterprise-ai-risk)) that calls this backend at
+The product interface is a separate frontend application (production URL
+`https://enterpriseai.sellinaxie.dev`, maintained in its own repository) that calls this backend at
 `https://enterprise-agentic-ai-platform-eight.vercel.app/backend/api/v1/*`. The earlier
 Next.js frontend in `frontend/` was archived on 2026-12-14; its last version is on the branch
 `archive/nextjs-frontend`.
@@ -49,7 +49,7 @@ readiness. Never run migrations against an unverified production database.
 
 ## Managed sign-in
 
-The Lovable frontend signs users in with Neon Auth email verification codes and sends a
+The frontend signs users in with Neon Auth email verification codes and sends a
 short-lived JWT to the backend. Production and Preview use separate Neon branches.
 Neon Auth currently allows anyone to sign up, so the backend never trusts sign-up alone:
 an identity has no workspace role unless its ID is listed in `AUTH_SUBJECT_ROLES`.

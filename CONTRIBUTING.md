@@ -14,7 +14,7 @@ ruff format --check .
 python -m compileall app tests scripts
 ```
 
-The product interface is maintained in Lovable and synced to [SellinaXie/enterprise-ai-risk](https://github.com/SellinaXie/enterprise-ai-risk). The earlier Next.js
+The product interface lives in a separate frontend repository. The earlier Next.js
 frontend is archived at the branch `archive/nextjs-frontend`.
 
 Use `TEST_DATABASE_URL` only for the guarded dedicated PostgreSQL suite. Do not point tests at a
