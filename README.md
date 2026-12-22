@@ -126,7 +126,7 @@ Details are under [Runtime Reliability & Risk Controls](#runtime-reliability--ri
 
 ## V8D Deployment and Enterprise Integration
 
-V8D completes the planned portfolio scope without adding another AI execution mode. The backend (FastAPI) deploys as a Vercel service at `/backend/*`. The product interface is a separate Lovable application at `https://enterpriseai.sellinaxie.dev` (source: [SellinaXie/enterprise-ai-risk](https://github.com/SellinaXie/enterprise-ai-risk)); the Next.js frontend that originally shipped alongside it was archived on 2026-12-14 (branch `archive/nextjs-frontend`).
+V8D completes the planned portfolio scope without adding another AI execution mode. The backend (FastAPI) deploys as a Vercel service at `/backend/*`. The product interface is a separate frontend application at [enterpriseai.sellinaxie.dev](https://enterpriseai.sellinaxie.dev), maintained in its own repository; the Next.js frontend that originally shipped alongside it was archived on 2026-12-14 (branch `archive/nextjs-frontend`).
 
 Verify before trusting a deployment:
 
@@ -170,9 +170,9 @@ auto-completes. These paths demonstrate policy behavior, not production assuranc
 ## V8C Enterprise Product Interface
 
 > Archived on 2026-12-14: the Next.js `frontend/` workspace described in this section was removed
-> from `main` and is preserved at the branch `archive/nextjs-frontend`. The live interface is the
-> Lovable application at `https://enterpriseai.sellinaxie.dev`, whose source is synced to
-> [SellinaXie/enterprise-ai-risk](https://github.com/SellinaXie/enterprise-ai-risk).
+> from `main` and is preserved at the branch `archive/nextjs-frontend`. The live interface is a
+> separate frontend application at [enterpriseai.sellinaxie.dev](https://enterpriseai.sellinaxie.dev),
+> maintained in its own repository.
 
 The `frontend/` workspace is a Next.js, React, and TypeScript application over the existing FastAPI
 contracts. It does not duplicate scoring, orchestration, risk-gate, or authorization rules in the

@@ -66,3 +66,16 @@ def test_vercel_accepts_existing_named_openai_secret(
     monkeypatch.setenv("OPENAI_API_KEY", "")
     monkeypatch.setenv("OpenAI", "owner-supplied-test-key")
     assert vercel_settings().openai_api_key is not None
+
+
+def test_vercel_trusts_the_stable_branch_alias(
+    vercel_environment: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("VERCEL_BRANCH_URL", "project-git-staging-team.vercel.app")
+
+    assert vercel_settings().parsed_trusted_hosts == [
+        "app.example.com",
+        "project-preview.vercel.app",
+        "project-git-staging-team.vercel.app",
+        "project.vercel.app",
+    ]
